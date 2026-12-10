@@ -469,12 +469,12 @@ export default function DadosGeo() {
         <div style={{ textAlign: 'center', color: '#94A3B8', fontSize: '0.82rem' }}>
           Fonte:{' '}
           <a
-            href="https://geoapi.pt"
+            href="https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop"
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: '#6366F1', textDecoration: 'none' }}
           >
-            geoapi.pt
+            DGT — CAOP
           </a>
           {' '}· Dados sincronizados diariamente
           {meta?.last_sync && (

@@ -97,7 +97,7 @@ const CATEGORIES = [
     description: 'Distritos, municípios, freguesias e códigos postais de Portugal.',
     badge: 'Novo',
     badgeColor: '#6366F1',
-    source: 'geoapi.pt',
+    source: 'DGT — CAOP',
     path: '/dados/geo'
   }
 ]
