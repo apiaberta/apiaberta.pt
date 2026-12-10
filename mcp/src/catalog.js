@@ -696,7 +696,7 @@ export const SERVICES = [
         "id": "geo",
         "name": "Dados Geográficos",
         "prefix": "/v1/geo",
-        "source": "geoapi.pt",
+        "source": "DGT — CAOP",
         "description": "Distritos, municípios, freguesias e códigos postais.",
         "docsPath": "/dados/geo",
         "endpoints": [

@@ -506,7 +506,7 @@ curl https://api.apiaberta.pt/v1/bdp/meta
 
 > Distritos, municípios, freguesias e códigos postais.
 
-- Fonte: geoapi.pt
+- Fonte: DGT — CAOP
 - Prefixo: `https://api.apiaberta.pt/v1/geo`
 - HTML: https://apiaberta.pt/dados/geo
 - Markdown: https://apiaberta.pt/dados/geo.md
