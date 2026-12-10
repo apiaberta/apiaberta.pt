@@ -4,6 +4,50 @@ import { MapPin, ArrowLeft, RefreshCw, AlertTriangle, Search, X } from 'lucide-r
 
 const BASE = 'https://api.apiaberta.pt/v1/geo'
 
+const POSTAL_INVALID_MSG = 'Formato inválido. Utilize NNNN-NNN ou NNNN.'
+const POSTAL_EMPTY_MSG = 'Sem resultados para este código postal'
+
+/** Aceita NNNN-NNN, NNNN, ou 7 dígitos sem hífen (normaliza para NNNN-NNN). */
+function normalizePostalCode(input) {
+  const trimmed = String(input ?? '').trim()
+  if (/^\d{4}-\d{3}$/.test(trimmed)) return trimmed
+  if (/^\d{4}$/.test(trimmed)) return trimmed
+  if (/^\d{7}$/.test(trimmed)) return `${trimmed.slice(0, 4)}-${trimmed.slice(4)}`
+  return null
+}
+
+function uniqueArterias(partes) {
+  if (!Array.isArray(partes)) return []
+  const seen = new Set()
+  const streets = []
+  for (const parte of partes) {
+    const name = String(parte?.Artéria || parte?.arteria || parte?.Arteria || '').trim()
+    if (!name || seen.has(name)) continue
+    seen.add(name)
+    streets.push(name)
+  }
+  return streets
+}
+
+function formatArterias(partes, max = 5) {
+  const streets = uniqueArterias(partes)
+  if (streets.length === 0) return null
+  const shown = streets.slice(0, max)
+  const extra = streets.length - shown.length
+  return extra > 0 ? `${shown.join(', ')} +${extra}` : shown.join(', ')
+}
+
+function postalDisplayFields(data) {
+  if (!data || typeof data !== 'object') return []
+  return [
+    { label: 'Distrito', value: data.district || data.distrito || data.Distrito },
+    { label: 'Concelho', value: data.municipality || data.concelho || data.Concelho },
+    { label: 'Localidade', value: data.locality || data.localidade || data.place || data.Localidade },
+    { label: 'Designação Postal', value: data['Designação Postal'] || data.designacaoPostal || data.postalDesignation },
+    { label: 'Artérias', value: formatArterias(data.partes) },
+  ].filter(field => field.value)
+}
+
 export default function DadosGeo() {
   const [meta, setMeta] = useState(null)
   const [districts, setDistricts] = useState([])
@@ -65,8 +109,13 @@ export default function DadosGeo() {
   }
 
   const searchPostal = async () => {
-    const code = postalCode.trim()
-    if (!code) return
+    const code = normalizePostalCode(postalCode)
+    if (!code) {
+      setPostalResult(null)
+      setPostalError(POSTAL_INVALID_MSG)
+      return
+    }
+    if (code !== postalCode.trim()) setPostalCode(code)
     setPostalLoading(true)
     setPostalResult(null)
     setPostalError(null)
@@ -81,6 +130,8 @@ export default function DadosGeo() {
       setPostalLoading(false)
     }
   }
+
+  const postalFields = postalResult ? postalDisplayFields(postalResult) : []
 
   const statsData = [
     { label: 'Distritos', value: meta?.districts ?? 29, color: '#6366F1', bg: '#EEF2FF' },
@@ -203,12 +254,12 @@ export default function DadosGeo() {
               borderRadius: '0.625rem', padding: '1rem 1.25rem',
               display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem'
             }}>
-              {[
-                { label: 'Distrito', value: postalResult.district || postalResult.distrito },
-                { label: 'Concelho', value: postalResult.municipality || postalResult.concelho },
-                { label: 'Localidade', value: postalResult.locality || postalResult.localidade || postalResult.place },
-              ].filter(f => f.value).map(field => (
-                <div key={field.label}>
+              {postalFields.length === 0 ? (
+                <div style={{ fontWeight: 600, color: '#475569', fontSize: '0.95rem' }}>
+                  {POSTAL_EMPTY_MSG}
+                </div>
+              ) : postalFields.map(field => (
+                <div key={field.label} style={field.label === 'Artérias' ? { gridColumn: '1 / -1' } : undefined}>
                   <div style={{ fontSize: '0.75rem', color: '#6366F1', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
                     {field.label}
                   </div>
