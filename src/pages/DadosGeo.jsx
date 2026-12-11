@@ -1,6 +1,14 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { MapPin, ArrowLeft, RefreshCw, AlertTriangle, Search, X } from 'lucide-react'
+import {
+  buildStreets,
+  localitiesList,
+  pickLocalidadeRaw,
+  postalScalarFields,
+  shouldShowStreetLocalidade,
+  streetsToShow,
+} from '../lib/postalDisplay.js'
 
 const BASE = 'https://api.apiaberta.pt/v1/geo'
 
@@ -16,36 +24,56 @@ function normalizePostalCode(input) {
   return null
 }
 
-function uniqueArterias(partes) {
-  if (!Array.isArray(partes)) return []
-  const seen = new Set()
-  const streets = []
-  for (const parte of partes) {
-    const name = String(parte?.Artéria || parte?.arteria || parte?.Arteria || '').trim()
-    if (!name || seen.has(name)) continue
-    seen.add(name)
-    streets.push(name)
-  }
-  return streets
+function streetKey(street, index) {
+  return `${street.arteria.toLowerCase()}|${(street.localidade || '').toLowerCase()}|${index}`
 }
 
-function formatArterias(partes, max = 5) {
-  const streets = uniqueArterias(partes)
-  if (streets.length === 0) return null
-  const shown = streets.slice(0, max)
-  const extra = streets.length - shown.length
-  return extra > 0 ? `${shown.join(', ')} +${extra}` : shown.join(', ')
-}
+function ArteriasList({ streets, localities, expanded, onToggle }) {
+  const shown = streetsToShow(streets, expanded)
+  const canToggle = streets.length > 10
 
-function postalDisplayFields(data) {
-  if (!data || typeof data !== 'object') return []
-  return [
-    { label: 'Distrito', value: data.district || data.distrito || data.Distrito },
-    { label: 'Concelho', value: data.municipality || data.concelho || data.Concelho },
-    { label: 'Localidade', value: data.locality || data.localidade || data.place || data.Localidade },
-    { label: 'Designação Postal', value: data['Designação Postal'] || data.designacaoPostal || data.postalDesignation },
-    { label: 'Artérias', value: formatArterias(data.partes) },
-  ].filter(field => field.value)
+  return (
+    <div>
+      <div style={{ fontSize: '0.75rem', color: '#6366F1', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
+        Artérias
+      </div>
+      <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+        {shown.map((street, index) => (
+          <li key={streetKey(street, index)} style={{ fontWeight: 600, color: '#0F172A', fontSize: '0.95rem' }}>
+            {street.arteria}
+            {shouldShowStreetLocalidade(street, localities) && (
+              <span style={{ fontWeight: 500, color: '#4F46E5', fontSize: '0.85rem' }}>
+                {' '}({street.localidade})
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+      {canToggle && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={onToggle}
+          style={{
+            marginTop: '0.5rem',
+            minHeight: '44px',
+            padding: '0.5rem 0.75rem',
+            marginLeft: '-0.75rem',
+            background: 'transparent',
+            border: 'none',
+            borderRadius: '0.5rem',
+            color: '#4F46E5',
+            fontWeight: 700,
+            fontSize: '0.85rem',
+            cursor: 'pointer',
+            fontFamily: 'inherit',
+          }}
+        >
+          {expanded ? 'Mostrar menos' : `Ver todas (${streets.length})`}
+        </button>
+      )}
+    </div>
+  )
 }
 
 export default function DadosGeo() {
@@ -66,6 +94,7 @@ export default function DadosGeo() {
   const [postalResult, setPostalResult] = useState(null)
   const [postalError, setPostalError] = useState(null)
   const [postalLoading, setPostalLoading] = useState(false)
+  const [streetsExpanded, setStreetsExpanded] = useState(false)
 
   // Load meta + districts
   useEffect(() => {
@@ -119,6 +148,7 @@ export default function DadosGeo() {
     setPostalLoading(true)
     setPostalResult(null)
     setPostalError(null)
+    setStreetsExpanded(false)
     try {
       const res = await fetch(`${BASE}/postal/${encodeURIComponent(code)}`)
       if (!res.ok) throw new Error(`Código postal não encontrado (HTTP ${res.status})`)
@@ -131,7 +161,10 @@ export default function DadosGeo() {
     }
   }
 
-  const postalFields = postalResult ? postalDisplayFields(postalResult) : []
+  const postalFields = postalResult ? postalScalarFields(postalResult) : []
+  const streets = postalResult ? buildStreets(postalResult) : []
+  const streetLocalities = postalResult ? localitiesList(pickLocalidadeRaw(postalResult)) : []
+  const hasPostalDetails = postalFields.length > 0 || streets.length > 0
 
   const statsData = [
     { label: 'Distritos', value: meta?.districts ?? 29, color: '#6366F1', bg: '#EEF2FF' },
@@ -254,18 +287,32 @@ export default function DadosGeo() {
               borderRadius: '0.625rem', padding: '1rem 1.25rem',
               display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem'
             }}>
-              {postalFields.length === 0 ? (
+              {!hasPostalDetails ? (
                 <div style={{ fontWeight: 600, color: '#475569', fontSize: '0.95rem' }}>
                   {POSTAL_EMPTY_MSG}
                 </div>
-              ) : postalFields.map(field => (
-                <div key={field.label} style={field.label === 'Artérias' ? { gridColumn: '1 / -1' } : undefined}>
-                  <div style={{ fontSize: '0.75rem', color: '#6366F1', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
-                    {field.label}
-                  </div>
-                  <div style={{ fontWeight: 600, color: '#0F172A', fontSize: '0.95rem' }}>{field.value}</div>
-                </div>
-              ))}
+              ) : (
+                <>
+                  {postalFields.map(field => (
+                    <div key={field.label}>
+                      <div style={{ fontSize: '0.75rem', color: '#6366F1', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
+                        {field.label}
+                      </div>
+                      <div style={{ fontWeight: 600, color: '#0F172A', fontSize: '0.95rem' }}>{field.value}</div>
+                    </div>
+                  ))}
+                  {streets.length > 0 && (
+                    <div style={{ gridColumn: '1 / -1' }}>
+                      <ArteriasList
+                        streets={streets}
+                        localities={streetLocalities}
+                        expanded={streetsExpanded}
+                        onToggle={() => setStreetsExpanded((open) => !open)}
+                      />
+                    </div>
+                  )}
+                </>
+              )}
             </div>
           )}
         </div>
