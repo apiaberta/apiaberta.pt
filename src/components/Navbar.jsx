@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Code2, Menu, X, Fuel, CloudSun, PlugZap, FileText, BarChart3, Siren, Landmark, Map } from 'lucide-react'
+import { Code2, Menu, X, Fuel, CloudSun, PlugZap, FileText, BarChart3, Siren, Landmark, Map, Pill } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 import LanguageSwitcher from './LanguageSwitcher'
 
@@ -13,6 +13,7 @@ const dadosLinks = [
   { icon: Siren, label: 'Proteção Civil', path: '/dados/protecao-civil', desc: 'Ocorrências activas ANEPC' },
   { icon: Landmark, label: 'Taxas de Juro', path: '/dados/taxas-juro', desc: 'BCE, €STR e Banco de Portugal' },
   { icon: Map, label: 'Dados Geográficos', path: '/dados/geo', desc: 'Distritos, municípios e códigos postais' },
+  { icon: Pill, label: 'Farmácias de Serviço', path: '/dados/farmacias', desc: 'Catálogo nacional e farmácias de serviço do dia' },
 ]
 
 export default function Navbar() {
@@ -132,7 +133,7 @@ export default function Navbar() {
                     top: 'calc(100% + 0.75rem)',
                     left: '50%',
                     transform: 'translateX(-50%)',
-                    width: '520px',
+                    width: '560px',
                     background: 'white',
                     borderRadius: '0.75rem',
                     boxShadow: '0 10px 40px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08)',

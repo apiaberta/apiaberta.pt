@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Cloud, Fuel, FileText, Zap, ArrowRight, ArrowLeft, Database, BarChart2, ShieldAlert, TrendingUp } from 'lucide-react'
+import { Cloud, Fuel, FileText, Zap, ArrowRight, ArrowLeft, Database, BarChart2, ShieldAlert, TrendingUp, Pill } from 'lucide-react'
 import CopyForLlm from '../components/CopyForLlm'
 
 const CATEGORIES = [
@@ -99,6 +99,19 @@ const CATEGORIES = [
     badgeColor: '#6366F1',
     source: 'DGT — CAOP',
     path: '/dados/geo'
+  },
+  {
+    slug: 'farmacias',
+    icon: Pill,
+    color: '#0D9488',
+    bg: '#F0FDFA',
+    title: 'Farmácias de Serviço',
+    subtitle: 'Quem está de serviço hoje?',
+    description: 'Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal.',
+    badge: 'LIVE',
+    badgeColor: '#10B981',
+    source: 'Infarmed / Linha 1400',
+    path: '/dados/farmacias'
   }
 ]
 

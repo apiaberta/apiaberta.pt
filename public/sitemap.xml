@@ -10,6 +10,7 @@
   <url><loc>https://apiaberta.pt/dados/protecao-civil</loc><changefreq>hourly</changefreq><priority>0.7</priority></url>
   <url><loc>https://apiaberta.pt/dados/taxas-juro</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://apiaberta.pt/dados/geo</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://apiaberta.pt/dados/farmacias</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://apiaberta.pt/sdk</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://apiaberta.pt/docs</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://apiaberta.pt/docs/endpoints</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>

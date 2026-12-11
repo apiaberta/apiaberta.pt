@@ -832,6 +832,124 @@ export const SERVICES = [
         ]
     },
     {
+        "id": "farmacias",
+        "name": "Farmácias de Serviço",
+        "prefix": "/v1/farmacias",
+        "source": "Infarmed / Linha 1400",
+        "description": "Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal.",
+        "docsPath": "/dados/farmacias",
+        "endpoints": [
+            {
+                "id": "farmacias_catalog",
+                "method": "GET",
+                "path": "/v1/farmacias",
+                "description": "Catálogo de farmácias licenciadas.",
+                "params": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "type": "string",
+                        "description": "Pesquisa por nome"
+                    },
+                    {
+                        "name": "district",
+                        "in": "query",
+                        "type": "string",
+                        "description": "Nome do distrito"
+                    },
+                    {
+                        "name": "municipality",
+                        "in": "query",
+                        "type": "string",
+                        "description": "Código INE do município (ex.: 1106)"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "type": "integer",
+                        "description": "Página (default 1)"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "type": "integer",
+                        "description": "1–100 (default 20)"
+                    }
+                ],
+                "example": "curl \"https://api.apiaberta.pt/v1/farmacias?district=Lisboa&limit=5\""
+            },
+            {
+                "id": "farmacias_detail",
+                "method": "GET",
+                "path": "/v1/farmacias/:id",
+                "description": "Detalhe de uma farmácia (alvará Infarmed).",
+                "params": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "type": "string",
+                        "required": true,
+                        "description": "Identificador / número de alvará"
+                    }
+                ],
+                "example": "curl https://api.apiaberta.pt/v1/farmacias/2551"
+            },
+            {
+                "id": "farmacias_servico",
+                "method": "GET",
+                "path": "/v1/farmacias/servico",
+                "description": "Farmácias de serviço do dia (turno 9h–9h, hora de Lisboa).",
+                "params": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "type": "integer",
+                        "description": "Página (default 1)"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "type": "integer",
+                        "description": "1–100 (default 20)"
+                    }
+                ],
+                "example": "curl https://api.apiaberta.pt/v1/farmacias/servico"
+            },
+            {
+                "id": "farmacias_servico_municipality",
+                "method": "GET",
+                "path": "/v1/farmacias/servico/:municipality",
+                "description": "Farmácias de serviço num município (código INE).",
+                "params": [
+                    {
+                        "name": "municipality",
+                        "in": "path",
+                        "type": "string",
+                        "required": true,
+                        "description": "Código INE (ex.: 1106 = Lisboa)"
+                    }
+                ],
+                "example": "curl https://api.apiaberta.pt/v1/farmacias/servico/1106"
+            },
+            {
+                "id": "farmacias_municipios",
+                "method": "GET",
+                "path": "/v1/farmacias/municipios",
+                "description": "Concelhos com contagens de farmácias e de serviço.",
+                "params": [],
+                "example": "curl https://api.apiaberta.pt/v1/farmacias/municipios"
+            },
+            {
+                "id": "farmacias_meta",
+                "method": "GET",
+                "path": "/v1/farmacias/meta",
+                "description": "Metadados, fontes e estatísticas do conector.",
+                "params": [],
+                "example": "curl https://api.apiaberta.pt/v1/farmacias/meta"
+            }
+        ]
+    },
+    {
         "id": "nif",
         "name": "Validador de NIF",
         "prefix": "/v1/nif",

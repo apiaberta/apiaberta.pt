@@ -10,5 +10,6 @@ Acesso directo a dados públicos portugueses, em JSON e em Markdown.
 - [Proteção Civil](https://apiaberta.pt/dados/protecao-civil.md) — Ocorrências, risco de incêndio, avisos e hotspots. Actualizado a cada 5 minutos.
 - [Taxas de Juro](https://apiaberta.pt/dados/taxas-juro.md) — Taxas BCE, €STR e crédito em Portugal.
 - [Dados Geográficos](https://apiaberta.pt/dados/geo.md) — Distritos, municípios, freguesias e códigos postais.
+- [Farmácias de Serviço](https://apiaberta.pt/dados/farmacias.md) — Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal.
 
 Catálogo completo: https://apiaberta.pt/docs/endpoints.md

@@ -146,6 +146,7 @@ const translations = {
     'footer.data.civilprotection': 'Proteção Civil',
     'footer.data.rates': 'Taxas de Juro',
     'footer.data.geo': 'Dados Geográficos',
+    'footer.data.farmacias': 'Farmácias de Serviço',
 
     // Contribute Page
     'contribute.title': 'Como contribuir',
@@ -324,6 +325,7 @@ const translations = {
     'footer.data.civilprotection': 'Civil Protection',
     'footer.data.rates': 'Interest Rates',
     'footer.data.geo': 'Geographic Data',
+    'footer.data.farmacias': 'On-duty Pharmacies',
 
     // Contribute Page
     'contribute.title': 'How to Contribute',

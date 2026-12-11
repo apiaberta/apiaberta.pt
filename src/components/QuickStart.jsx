@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Fuel, CloudSun, PlugZap, BarChart3, Siren, Landmark } from 'lucide-react'
+import { Fuel, CloudSun, PlugZap, BarChart3, Siren, Landmark, Pill } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 
 const connectors = [
@@ -62,6 +62,16 @@ const connectors = [
     node: { url: `'https://api.apiaberta.pt/v1/bdp/rates'` },
     curl: `curl https://api.apiaberta.pt/v1/bdp/rates`,
     python: `import httpx\nr = httpx.get("https://api.apiaberta.pt/v1/bdp/rates")\nprint(r.json())`,
+  },
+  {
+    id: 'farmacias',
+    icon: Pill,
+    label: 'Farmácias',
+    labelEn: 'Pharmacies',
+    url: 'https://api.apiaberta.pt/v1/farmacias/servico?limit=3',
+    node: { url: `'https://api.apiaberta.pt/v1/farmacias/servico?limit=3'` },
+    curl: `curl https://api.apiaberta.pt/v1/farmacias/servico?limit=3`,
+    python: `import httpx\nr = httpx.get("https://api.apiaberta.pt/v1/farmacias/servico",\n              params={"limit": 3})\nprint(r.json())`,
   },
 ]
 

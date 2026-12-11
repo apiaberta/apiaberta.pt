@@ -3,7 +3,7 @@
 > API REST unificada para dados públicos portugueses. Gratuita. Endpoints públicos sem autenticação.
 
 Base URL: https://api.apiaberta.pt
-101 endpoints públicos catalogados a partir de GET /v1/status e do código dos conectores.
+107 endpoints públicos catalogados a partir de GET /v1/status e do código dos conectores.
 
 ## Documentação (HTML e Markdown)
 
@@ -76,6 +76,13 @@ Base URL: https://api.apiaberta.pt
   - [GET /v1/geo/parishes](https://api.apiaberta.pt/v1/geo/parishes) — Lista de freguesias.
   - [GET /v1/geo/postal/:code](https://api.apiaberta.pt/v1/geo/postal/x) — Lookup de código postal (formato XXXX-XXX).
   - [GET /v1/geo/meta](https://api.apiaberta.pt/v1/geo/meta) — Contagens e last_sync.
+- [Farmácias de Serviço](https://api.apiaberta.pt/v1/farmacias/meta) — Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal. Docs: https://apiaberta.pt/dados/farmacias.md
+  - [GET /v1/farmacias](https://api.apiaberta.pt/v1/farmacias) — Catálogo de farmácias licenciadas.
+  - [GET /v1/farmacias/:id](https://api.apiaberta.pt/v1/farmacias/x) — Detalhe de uma farmácia (alvará Infarmed).
+  - [GET /v1/farmacias/servico](https://api.apiaberta.pt/v1/farmacias/servico) — Farmácias de serviço do dia (turno 9h–9h, hora de Lisboa).
+  - [GET /v1/farmacias/servico/:municipality](https://api.apiaberta.pt/v1/farmacias/servico/x) — Farmácias de serviço num município (código INE).
+  - [GET /v1/farmacias/municipios](https://api.apiaberta.pt/v1/farmacias/municipios) — Concelhos com contagens de farmácias e de serviço.
+  - [GET /v1/farmacias/meta](https://api.apiaberta.pt/v1/farmacias/meta) — Metadados, fontes e estatísticas do conector.
 - [Validador de NIF](https://api.apiaberta.pt/v1/nif/meta) — Validação de NIF português e lookup de empresa (VIES). Docs: https://apiaberta.pt/docs/endpoints.md#nif
   - [GET /v1/nif/validate/:nif](https://api.apiaberta.pt/v1/nif/validate/x) — Valida um NIF (algoritmo MOD 11).
   - [GET /v1/nif/:nif](https://api.apiaberta.pt/v1/nif/x) — Nome e morada da empresa (cache 30 dias).
@@ -182,6 +189,7 @@ Cola o conteúdo do botão **Copiar para LLM** (na página HTML) num ficheiro `S
 - [Proteção Civil](https://apiaberta.pt/dados/protecao-civil.md) — `/v1/anpc` — Ocorrências, risco de incêndio, avisos e hotspots. Actualizado a cada 5 minutos.
 - [Taxas de Juro](https://apiaberta.pt/dados/taxas-juro.md) — `/v1/bdp` — Taxas BCE, €STR e crédito em Portugal.
 - [Dados Geográficos](https://apiaberta.pt/dados/geo.md) — `/v1/geo` — Distritos, municípios, freguesias e códigos postais.
+- [Farmácias de Serviço](https://apiaberta.pt/dados/farmacias.md) — `/v1/farmacias` — Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal.
 - [Validador de NIF](https://apiaberta.pt/docs/endpoints.md#nif) — `/v1/nif` — Validação de NIF português e lookup de empresa (VIES).
 - [PRR / PT2030](https://apiaberta.pt/docs/endpoints.md#prr) — `/v1/prr` — Componentes, investimentos e resumo do PRR. /v1/pt2030 é o mesmo conector.
 - [Legislação (DRE)](https://apiaberta.pt/docs/endpoints.md#dre) — `/v1/dre` — Séries, tipos e pesquisa no Diário da República.
@@ -196,7 +204,7 @@ Cola o conteúdo do botão **Copiar para LLM** (na página HTML) num ficheiro `S
 
 # Endpoints públicos
 
-> 101 endpoints GET em `https://api.apiaberta.pt`, listados a partir de `GET /v1/status` e do código dos conectores.
+> 107 endpoints GET em `https://api.apiaberta.pt`, listados a partir de `GET /v1/status` e do código dos conectores.
 
 Sem autenticação para dados. Alias: `/v1/contracts` → `/v1/base`. `/v1/pt2030` partilha o conector `/v1/prr`.
 
@@ -801,6 +809,86 @@ Contagens e last_sync.
 
 ```bash
 curl https://api.apiaberta.pt/v1/geo/meta
+```
+
+# Farmácias de Serviço
+
+> Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal.
+
+- Fonte: Infarmed / Linha 1400
+- Prefixo: `https://api.apiaberta.pt/v1/farmacias`
+- HTML: https://apiaberta.pt/dados/farmacias
+- Markdown: https://apiaberta.pt/dados/farmacias.md
+
+## Endpoints
+
+### GET `/v1/farmacias`
+
+Catálogo de farmácias licenciadas.
+
+| Parâmetro | Onde | Tipo | Descrição |
+|---|---|---|---|
+| `q` | query | string | Pesquisa por nome |
+| `district` | query | string | Nome do distrito |
+| `municipality` | query | string | Código INE do município (ex.: 1106) |
+| `page` | query | integer | Página (default 1) |
+| `limit` | query | integer | 1–100 (default 20) |
+
+```bash
+curl "https://api.apiaberta.pt/v1/farmacias?district=Lisboa&limit=5"
+```
+
+### GET `/v1/farmacias/:id`
+
+Detalhe de uma farmácia (alvará Infarmed).
+
+| Parâmetro | Onde | Tipo | Descrição |
+|---|---|---|---|
+| `id` | path | string (obrigatório) | Identificador / número de alvará |
+
+```bash
+curl https://api.apiaberta.pt/v1/farmacias/2551
+```
+
+### GET `/v1/farmacias/servico`
+
+Farmácias de serviço do dia (turno 9h–9h, hora de Lisboa).
+
+| Parâmetro | Onde | Tipo | Descrição |
+|---|---|---|---|
+| `page` | query | integer | Página (default 1) |
+| `limit` | query | integer | 1–100 (default 20) |
+
+```bash
+curl https://api.apiaberta.pt/v1/farmacias/servico
+```
+
+### GET `/v1/farmacias/servico/:municipality`
+
+Farmácias de serviço num município (código INE).
+
+| Parâmetro | Onde | Tipo | Descrição |
+|---|---|---|---|
+| `municipality` | path | string (obrigatório) | Código INE (ex.: 1106 = Lisboa) |
+
+```bash
+curl https://api.apiaberta.pt/v1/farmacias/servico/1106
+```
+
+### GET `/v1/farmacias/municipios`
+
+Concelhos com contagens de farmácias e de serviço.
+
+```bash
+curl https://api.apiaberta.pt/v1/farmacias/municipios
+```
+
+### GET `/v1/farmacias/meta`
+
+Metadados, fontes e estatísticas do conector.
+
+```bash
+curl https://api.apiaberta.pt/v1/farmacias/meta
 ```
 
 # Validador de NIF
@@ -1607,6 +1695,7 @@ Acesso directo a dados públicos portugueses, em JSON e em Markdown.
 - [Proteção Civil](https://apiaberta.pt/dados/protecao-civil.md) — Ocorrências, risco de incêndio, avisos e hotspots. Actualizado a cada 5 minutos.
 - [Taxas de Juro](https://apiaberta.pt/dados/taxas-juro.md) — Taxas BCE, €STR e crédito em Portugal.
 - [Dados Geográficos](https://apiaberta.pt/dados/geo.md) — Distritos, municípios, freguesias e códigos postais.
+- [Farmácias de Serviço](https://apiaberta.pt/dados/farmacias.md) — Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal.
 
 Catálogo completo: https://apiaberta.pt/docs/endpoints.md
 
@@ -1656,7 +1745,7 @@ Os endpoints REST públicos funcionam sem SDK nem chave. Ver [endpoints.md](./do
 
 ---
 name: apiaberta
-description: Consulta dados públicos portugueses via API Aberta — combustíveis, meteorologia, contratos, INE, ANPC, BdP, geo, NIF, PRR, DRE, NASA FIRMS, Carris, GTFS, parlamento e SNS. Usa quando o utilizador pedir dados de Portugal ou api.apiaberta.pt.
+description: Consulta dados públicos portugueses via API Aberta — combustíveis, meteorologia, contratos, INE, ANPC, BdP, geo, farmácias, NIF, PRR, DRE, NASA FIRMS, Carris, GTFS, parlamento e SNS. Usa quando o utilizador pedir dados de Portugal ou api.apiaberta.pt.
 ---
 
 # API Aberta
@@ -2194,6 +2283,75 @@ Contagens e last_sync.
 
 ```bash
 curl https://api.apiaberta.pt/v1/geo/meta
+```
+
+### Farmácias de Serviço (`/v1/farmacias`)
+
+Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal. Fonte: Infarmed / Linha 1400.
+
+#### GET /v1/farmacias
+
+Catálogo de farmácias licenciadas.
+
+Parâmetros:
+- `q` (query, string) — Pesquisa por nome
+- `district` (query, string) — Nome do distrito
+- `municipality` (query, string) — Código INE do município (ex.: 1106)
+- `page` (query, integer) — Página (default 1)
+- `limit` (query, integer) — 1–100 (default 20)
+
+```bash
+curl "https://api.apiaberta.pt/v1/farmacias?district=Lisboa&limit=5"
+```
+
+#### GET /v1/farmacias/:id
+
+Detalhe de uma farmácia (alvará Infarmed).
+
+Parâmetros:
+- `id` (path, string, obrigatório) — Identificador / número de alvará
+
+```bash
+curl https://api.apiaberta.pt/v1/farmacias/2551
+```
+
+#### GET /v1/farmacias/servico
+
+Farmácias de serviço do dia (turno 9h–9h, hora de Lisboa).
+
+Parâmetros:
+- `page` (query, integer) — Página (default 1)
+- `limit` (query, integer) — 1–100 (default 20)
+
+```bash
+curl https://api.apiaberta.pt/v1/farmacias/servico
+```
+
+#### GET /v1/farmacias/servico/:municipality
+
+Farmácias de serviço num município (código INE).
+
+Parâmetros:
+- `municipality` (path, string, obrigatório) — Código INE (ex.: 1106 = Lisboa)
+
+```bash
+curl https://api.apiaberta.pt/v1/farmacias/servico/1106
+```
+
+#### GET /v1/farmacias/municipios
+
+Concelhos com contagens de farmácias e de serviço.
+
+```bash
+curl https://api.apiaberta.pt/v1/farmacias/municipios
+```
+
+#### GET /v1/farmacias/meta
+
+Metadados, fontes e estatísticas do conector.
+
+```bash
+curl https://api.apiaberta.pt/v1/farmacias/meta
 ```
 
 ### Validador de NIF (`/v1/nif`)
@@ -2847,7 +3005,7 @@ curl https://api.apiaberta.pt/v1/sns/meta
 
 ## Notas
 
-- Há 101 endpoints públicos catalogados a partir de `GET /v1/status` e do código dos conectores.
+- Há 107 endpoints públicos catalogados a partir de `GET /v1/status` e do código dos conectores.
 - `/v1/contracts` é um alias de `/v1/base` (os mesmos contratos públicos).
 - `/v1/pt2030` partilha o conector com `/v1/prr`.
 - Preferir JSON. Respostas paginadas usam `page`/`limit` ou `limit`/`offset`.

@@ -1,7 +1,23 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, GitCommit, Star, Shield, Zap, Database, ShieldAlert, BarChart2, TrendingUp, Webhook, Code, MapPin, FileText, Cookie, Trash2, Smartphone } from 'lucide-react'
+import { ArrowLeft, GitCommit, Star, Shield, Zap, Database, ShieldAlert, BarChart2, TrendingUp, Webhook, Code, MapPin, FileText, Cookie, Trash2, Smartphone, Pill } from 'lucide-react'
 
 const RELEASES = [
+  {
+    date: '2026-12-11',
+    version: 'Farmácias de Serviço',
+    tag: 'Novo',
+    tagColor: '#0D9488',
+    tagBg: '#F0FDFA',
+    items: [
+      {
+        icon: Pill,
+        color: '#0D9488',
+        title: 'Conector /v1/farmacias no site público',
+        desc: 'Nova página em /dados/farmacias com o catálogo nacional e as farmácias de serviço do dia. Dados em directo de Infarmed e da Linha 1400 / ANF, com pesquisa por município ou nome.',
+        endpoints: ['GET /v1/farmacias/servico', 'GET /v1/farmacias/meta', '/dados/farmacias']
+      }
+    ]
+  },
   {
     date: '2026-03-20',
     version: 'Sprint 15 — Legal & RGPD + Mobile UX',

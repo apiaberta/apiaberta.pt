@@ -26,6 +26,7 @@ Cola o conteúdo do botão **Copiar para LLM** (na página HTML) num ficheiro `S
 - [Proteção Civil](https://apiaberta.pt/dados/protecao-civil.md) — `/v1/anpc` — Ocorrências, risco de incêndio, avisos e hotspots. Actualizado a cada 5 minutos.
 - [Taxas de Juro](https://apiaberta.pt/dados/taxas-juro.md) — `/v1/bdp` — Taxas BCE, €STR e crédito em Portugal.
 - [Dados Geográficos](https://apiaberta.pt/dados/geo.md) — `/v1/geo` — Distritos, municípios, freguesias e códigos postais.
+- [Farmácias de Serviço](https://apiaberta.pt/dados/farmacias.md) — `/v1/farmacias` — Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal.
 - [Validador de NIF](https://apiaberta.pt/docs/endpoints.md#nif) — `/v1/nif` — Validação de NIF português e lookup de empresa (VIES).
 - [PRR / PT2030](https://apiaberta.pt/docs/endpoints.md#prr) — `/v1/prr` — Componentes, investimentos e resumo do PRR. /v1/pt2030 é o mesmo conector.
 - [Legislação (DRE)](https://apiaberta.pt/docs/endpoints.md#dre) — `/v1/dre` — Séries, tipos e pesquisa no Diário da República.

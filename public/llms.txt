@@ -3,7 +3,7 @@
 > API REST unificada para dados públicos portugueses. Gratuita. Endpoints públicos sem autenticação.
 
 Base URL: https://api.apiaberta.pt
-101 endpoints públicos catalogados a partir de GET /v1/status e do código dos conectores.
+107 endpoints públicos catalogados a partir de GET /v1/status e do código dos conectores.
 
 ## Documentação (HTML e Markdown)
 
@@ -76,6 +76,13 @@ Base URL: https://api.apiaberta.pt
   - [GET /v1/geo/parishes](https://api.apiaberta.pt/v1/geo/parishes) — Lista de freguesias.
   - [GET /v1/geo/postal/:code](https://api.apiaberta.pt/v1/geo/postal/x) — Lookup de código postal (formato XXXX-XXX).
   - [GET /v1/geo/meta](https://api.apiaberta.pt/v1/geo/meta) — Contagens e last_sync.
+- [Farmácias de Serviço](https://api.apiaberta.pt/v1/farmacias/meta) — Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal. Docs: https://apiaberta.pt/dados/farmacias.md
+  - [GET /v1/farmacias](https://api.apiaberta.pt/v1/farmacias) — Catálogo de farmácias licenciadas.
+  - [GET /v1/farmacias/:id](https://api.apiaberta.pt/v1/farmacias/x) — Detalhe de uma farmácia (alvará Infarmed).
+  - [GET /v1/farmacias/servico](https://api.apiaberta.pt/v1/farmacias/servico) — Farmácias de serviço do dia (turno 9h–9h, hora de Lisboa).
+  - [GET /v1/farmacias/servico/:municipality](https://api.apiaberta.pt/v1/farmacias/servico/x) — Farmácias de serviço num município (código INE).
+  - [GET /v1/farmacias/municipios](https://api.apiaberta.pt/v1/farmacias/municipios) — Concelhos com contagens de farmácias e de serviço.
+  - [GET /v1/farmacias/meta](https://api.apiaberta.pt/v1/farmacias/meta) — Metadados, fontes e estatísticas do conector.
 - [Validador de NIF](https://api.apiaberta.pt/v1/nif/meta) — Validação de NIF português e lookup de empresa (VIES). Docs: https://apiaberta.pt/docs/endpoints.md#nif
   - [GET /v1/nif/validate/:nif](https://api.apiaberta.pt/v1/nif/validate/x) — Valida um NIF (algoritmo MOD 11).
   - [GET /v1/nif/:nif](https://api.apiaberta.pt/v1/nif/x) — Nome e morada da empresa (cache 30 dias).

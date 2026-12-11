@@ -5,7 +5,7 @@ export function buildSkillMarkdown() {
     const lines = [
         '---',
         'name: apiaberta',
-        'description: Consulta dados públicos portugueses via API Aberta — combustíveis, meteorologia, contratos, INE, ANPC, BdP, geo, NIF, PRR, DRE, NASA FIRMS, Carris, GTFS, parlamento e SNS. Usa quando o utilizador pedir dados de Portugal ou api.apiaberta.pt.',
+        'description: Consulta dados públicos portugueses via API Aberta — combustíveis, meteorologia, contratos, INE, ANPC, BdP, geo, farmácias, NIF, PRR, DRE, NASA FIRMS, Carris, GTFS, parlamento e SNS. Usa quando o utilizador pedir dados de Portugal ou api.apiaberta.pt.',
         '---',
         '',
         '# API Aberta',

@@ -15,6 +15,7 @@ export default function Footer() {
     { key: 'civilprotection', path: '/dados/protecao-civil' },
     { key: 'rates', path: '/dados/taxas-juro' },
     { key: 'geo', path: '/dados/geo' },
+    { key: 'farmacias', path: '/dados/farmacias' },
   ]
 
   const docLinks = [
