@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Code2, Menu, X, Fuel, CloudSun, PlugZap, FileText, BarChart3, Siren, Landmark, Map, Pill } from 'lucide-react'
+import { Code2, Menu, X, Fuel, CloudSun, PlugZap, FileText, BarChart3, Siren, Landmark, Map, Pill, Wallet } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 import LanguageSwitcher from './LanguageSwitcher'
 
@@ -14,6 +14,7 @@ const dadosLinks = [
   { icon: Landmark, label: 'Taxas de Juro', path: '/dados/taxas-juro', desc: 'BCE, €STR e Banco de Portugal' },
   { icon: Map, label: 'Dados Geográficos', path: '/dados/geo', desc: 'Distritos, municípios e códigos postais' },
   { icon: Pill, label: 'Farmácias de Serviço', path: '/dados/farmacias', desc: 'Catálogo nacional e farmácias de serviço do dia' },
+  { icon: Wallet, label: 'Fundos Europeus', path: '/dados/fundos-eu', desc: 'Beneficiários e projectos PT2020, PT2030 e PRR' },
 ]
 
 export default function Navbar() {

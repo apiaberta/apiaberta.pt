@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Cloud, Fuel, FileText, Zap, ArrowRight, ArrowLeft, Database, BarChart2, ShieldAlert, TrendingUp, Pill } from 'lucide-react'
+import { Cloud, Fuel, FileText, Zap, ArrowRight, ArrowLeft, Database, BarChart2, ShieldAlert, TrendingUp, Pill, Landmark } from 'lucide-react'
 import CopyForLlm from '../components/CopyForLlm'
 
 const CATEGORIES = [
@@ -112,6 +112,19 @@ const CATEGORIES = [
     badgeColor: '#10B981',
     source: 'Infarmed / Linha 1400',
     path: '/dados/farmacias'
+  },
+  {
+    slug: 'fundos-eu',
+    icon: Landmark,
+    color: '#1D4ED8',
+    bg: '#EFF6FF',
+    title: 'Fundos Europeus',
+    subtitle: 'Quem recebeu fundos da UE?',
+    description: 'Beneficiários e projectos de Portugal 2020, REACT-EU, MAR 2020, Portugal 2030 e PRR. Listas oficiais da AD&C e da Estrutura de Missão Recuperar Portugal.',
+    badge: 'NOVO',
+    badgeColor: '#1D4ED8',
+    source: 'AD&C / Recuperar Portugal',
+    path: '/dados/fundos-eu'
   }
 ]
 

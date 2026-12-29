@@ -19,6 +19,7 @@ import Changelog from './pages/Changelog'
 import SdkDocs from './pages/SdkDocs'
 import DadosGeo from './pages/DadosGeo'
 import DadosFarmacias from './pages/DadosFarmacias'
+import DadosFundosEu from './pages/DadosFundosEu'
 import Termos from './pages/Termos'
 import Privacidade from './pages/Privacidade'
 import Docs from './pages/Docs'
@@ -48,6 +49,7 @@ export default function App() {
               <Route path="/dados/taxas-juro" element={<DadosBdp />} />
               <Route path="/dados/geo" element={<DadosGeo />} />
               <Route path="/dados/farmacias" element={<DadosFarmacias />} />
+              <Route path="/dados/fundos-eu" element={<DadosFundosEu />} />
               <Route path="/sdk" element={<SdkDocs />} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/docs/endpoints" element={<DocsEndpoints />} />

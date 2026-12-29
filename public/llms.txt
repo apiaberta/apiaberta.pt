@@ -3,7 +3,7 @@
 > API REST unificada para dados públicos portugueses. Gratuita. Endpoints públicos sem autenticação.
 
 Base URL: https://api.apiaberta.pt
-107 endpoints públicos catalogados a partir de GET /v1/status e do código dos conectores.
+114 endpoints públicos catalogados a partir de GET /v1/status e do código dos conectores.
 
 ## Documentação (HTML e Markdown)
 
@@ -83,6 +83,14 @@ Base URL: https://api.apiaberta.pt
   - [GET /v1/farmacias/servico/:municipality](https://api.apiaberta.pt/v1/farmacias/servico/x) — Farmácias de serviço num município (código INE).
   - [GET /v1/farmacias/municipios](https://api.apiaberta.pt/v1/farmacias/municipios) — Concelhos com contagens de farmácias e de serviço.
   - [GET /v1/farmacias/meta](https://api.apiaberta.pt/v1/farmacias/meta) — Metadados, fontes e estatísticas do conector.
+- [Fundos Europeus](https://api.apiaberta.pt/v1/fundos-eu/meta) — Beneficiários e projectos de fundos europeus em Portugal (PT2020, REACT-EU, MAR 2020, PT2030, PRR). Docs: https://apiaberta.pt/dados/fundos-eu.md
+  - [GET /v1/fundos-eu/stats](https://api.apiaberta.pt/v1/fundos-eu/stats) — Totais por fonte, NIF distintos, empresas e última actualização.
+  - [GET /v1/fundos-eu/fontes](https://api.apiaberta.pt/v1/fundos-eu/fontes) — Fontes oficiais, licenças, last_modified e contagens.
+  - [GET /v1/fundos-eu/beneficiarios](https://api.apiaberta.pt/v1/fundos-eu/beneficiarios) — Beneficiários identificados por NIF. Pessoas singulares anonimizadas ficam de fora.
+  - [GET /v1/fundos-eu/beneficiarios/:nif](https://api.apiaberta.pt/v1/fundos-eu/beneficiarios/x) — Todos os fundos europeus de um NIF, por fonte e programa.
+  - [GET /v1/fundos-eu/projetos](https://api.apiaberta.pt/v1/fundos-eu/projetos) — Projectos e operações financiados.
+  - [GET /v1/fundos-eu/projetos/:id](https://api.apiaberta.pt/v1/fundos-eu/projetos/x) — Detalhe de um projecto (id = fonte:codigo_operacao).
+  - [GET /v1/fundos-eu/meta](https://api.apiaberta.pt/v1/fundos-eu/meta) — Metadados, fontes e estatísticas do conector.
 - [Validador de NIF](https://api.apiaberta.pt/v1/nif/meta) — Validação de NIF português e lookup de empresa (VIES). Docs: https://apiaberta.pt/docs/endpoints.md#nif
   - [GET /v1/nif/validate/:nif](https://api.apiaberta.pt/v1/nif/validate/x) — Valida um NIF (algoritmo MOD 11).
   - [GET /v1/nif/:nif](https://api.apiaberta.pt/v1/nif/x) — Nome e morada da empresa (cache 30 dias).

@@ -1,7 +1,23 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, GitCommit, Star, Shield, Zap, Database, ShieldAlert, BarChart2, TrendingUp, Webhook, Code, MapPin, FileText, Cookie, Trash2, Smartphone, Pill } from 'lucide-react'
+import { ArrowLeft, GitCommit, Star, Shield, Zap, Database, ShieldAlert, BarChart2, TrendingUp, Webhook, Code, MapPin, FileText, Cookie, Trash2, Smartphone, Pill, Landmark } from 'lucide-react'
 
 const RELEASES = [
+  {
+    date: '2026-12-29',
+    version: 'Fundos Europeus',
+    tag: 'Novo',
+    tagColor: '#1D4ED8',
+    tagBg: '#EFF6FF',
+    items: [
+      {
+        icon: Landmark,
+        color: '#1D4ED8',
+        title: 'Conector /v1/fundos-eu no site público',
+        desc: 'Nova página em /dados/fundos-eu com totais em directo de beneficiários e projectos de Portugal 2020, REACT-EU, MAR 2020, Portugal 2030 e PRR. Pesquisa por NIF ou nome. Pessoas singulares anonimizadas.',
+        endpoints: ['GET /v1/fundos-eu/stats', 'GET /v1/fundos-eu/beneficiarios', '/dados/fundos-eu']
+      }
+    ]
+  },
   {
     date: '2026-12-11',
     version: 'Farmácias de Serviço',

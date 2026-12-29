@@ -950,6 +950,174 @@ export const SERVICES = [
         ]
     },
     {
+        "id": "fundos-eu",
+        "name": "Fundos Europeus",
+        "prefix": "/v1/fundos-eu",
+        "source": "AD&C / Recuperar Portugal",
+        "description": "Beneficiários e projectos de fundos europeus em Portugal (PT2020, REACT-EU, MAR 2020, PT2030, PRR).",
+        "docsPath": "/dados/fundos-eu",
+        "endpoints": [
+            {
+                "id": "fundos_eu_stats",
+                "method": "GET",
+                "path": "/v1/fundos-eu/stats",
+                "description": "Totais por fonte, NIF distintos, empresas e última actualização.",
+                "params": [],
+                "example": "curl https://api.apiaberta.pt/v1/fundos-eu/stats"
+            },
+            {
+                "id": "fundos_eu_fontes",
+                "method": "GET",
+                "path": "/v1/fundos-eu/fontes",
+                "description": "Fontes oficiais, licenças, last_modified e contagens.",
+                "params": [],
+                "example": "curl https://api.apiaberta.pt/v1/fundos-eu/fontes"
+            },
+            {
+                "id": "fundos_eu_beneficiarios",
+                "method": "GET",
+                "path": "/v1/fundos-eu/beneficiarios",
+                "description": "Beneficiários identificados por NIF. Pessoas singulares anonimizadas ficam de fora.",
+                "params": [
+                    {
+                        "name": "nif",
+                        "in": "query",
+                        "type": "string",
+                        "description": "NIF com 9 dígitos"
+                    },
+                    {
+                        "name": "nome",
+                        "in": "query",
+                        "type": "string",
+                        "description": "Pesquisa no nome"
+                    },
+                    {
+                        "name": "fonte",
+                        "in": "query",
+                        "type": "string",
+                        "description": "pt2020, react-eu, mar2020, pt2030 ou prr"
+                    },
+                    {
+                        "name": "periodo",
+                        "in": "query",
+                        "type": "string",
+                        "description": "2014-2020, 2021-2027 ou prr"
+                    },
+                    {
+                        "name": "tipo",
+                        "in": "query",
+                        "type": "string",
+                        "description": "empresa, organismo-publico ou outro"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "type": "integer",
+                        "description": "Página (default 1)"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "type": "integer",
+                        "description": "1–100 (default 20)"
+                    }
+                ],
+                "example": "curl \"https://api.apiaberta.pt/v1/fundos-eu/beneficiarios?nif=504972944\""
+            },
+            {
+                "id": "fundos_eu_beneficiario",
+                "method": "GET",
+                "path": "/v1/fundos-eu/beneficiarios/:nif",
+                "description": "Todos os fundos europeus de um NIF, por fonte e programa.",
+                "params": [
+                    {
+                        "name": "nif",
+                        "in": "path",
+                        "type": "string",
+                        "required": true,
+                        "description": "NIF com 9 dígitos"
+                    }
+                ],
+                "example": "curl https://api.apiaberta.pt/v1/fundos-eu/beneficiarios/504972944"
+            },
+            {
+                "id": "fundos_eu_projetos",
+                "method": "GET",
+                "path": "/v1/fundos-eu/projetos",
+                "description": "Projectos e operações financiados.",
+                "params": [
+                    {
+                        "name": "nif",
+                        "in": "query",
+                        "type": "string",
+                        "description": "NIF do beneficiário"
+                    },
+                    {
+                        "name": "fonte",
+                        "in": "query",
+                        "type": "string",
+                        "description": "pt2020, react-eu, mar2020, pt2030 ou prr"
+                    },
+                    {
+                        "name": "programa",
+                        "in": "query",
+                        "type": "string",
+                        "description": "Pesquisa no nome do programa"
+                    },
+                    {
+                        "name": "concelho",
+                        "in": "query",
+                        "type": "string",
+                        "description": "Concelho (só PRR)"
+                    },
+                    {
+                        "name": "periodo",
+                        "in": "query",
+                        "type": "string",
+                        "description": "2014-2020, 2021-2027 ou prr"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "type": "integer",
+                        "description": "Página (default 1)"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "type": "integer",
+                        "description": "1–100 (default 20)"
+                    }
+                ],
+                "example": "curl \"https://api.apiaberta.pt/v1/fundos-eu/projetos?fonte=prr&limit=5\""
+            },
+            {
+                "id": "fundos_eu_projeto",
+                "method": "GET",
+                "path": "/v1/fundos-eu/projetos/:id",
+                "description": "Detalhe de um projecto (id = fonte:codigo_operacao).",
+                "params": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "type": "string",
+                        "required": true,
+                        "description": "fonte:codigo_operacao"
+                    }
+                ],
+                "example": "curl https://api.apiaberta.pt/v1/fundos-eu/projetos/mar2020:MAR20-01-77P1-FEAMP-000006"
+            },
+            {
+                "id": "fundos_eu_meta",
+                "method": "GET",
+                "path": "/v1/fundos-eu/meta",
+                "description": "Metadados, fontes e estatísticas do conector.",
+                "params": [],
+                "example": "curl https://api.apiaberta.pt/v1/fundos-eu/meta"
+            }
+        ]
+    },
+    {
         "id": "nif",
         "name": "Validador de NIF",
         "prefix": "/v1/nif",
