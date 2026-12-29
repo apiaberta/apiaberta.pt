@@ -3,7 +3,7 @@
 > API REST unificada para dados públicos portugueses. Gratuita. Endpoints públicos sem autenticação.
 
 Base URL: https://api.apiaberta.pt
-107 endpoints públicos catalogados a partir de GET /v1/status e do código dos conectores.
+114 endpoints públicos catalogados a partir de GET /v1/status e do código dos conectores.
 
 ## Documentação (HTML e Markdown)
 
@@ -83,6 +83,14 @@ Base URL: https://api.apiaberta.pt
   - [GET /v1/farmacias/servico/:municipality](https://api.apiaberta.pt/v1/farmacias/servico/x) — Farmácias de serviço num município (código INE).
   - [GET /v1/farmacias/municipios](https://api.apiaberta.pt/v1/farmacias/municipios) — Concelhos com contagens de farmácias e de serviço.
   - [GET /v1/farmacias/meta](https://api.apiaberta.pt/v1/farmacias/meta) — Metadados, fontes e estatísticas do conector.
+- [Fundos Europeus](https://api.apiaberta.pt/v1/fundos-eu/meta) — Beneficiários e projectos de fundos europeus em Portugal (PT2020, REACT-EU, MAR 2020, PT2030, PRR). Docs: https://apiaberta.pt/dados/fundos-eu.md
+  - [GET /v1/fundos-eu/stats](https://api.apiaberta.pt/v1/fundos-eu/stats) — Totais por fonte, NIF distintos, empresas e última actualização.
+  - [GET /v1/fundos-eu/fontes](https://api.apiaberta.pt/v1/fundos-eu/fontes) — Fontes oficiais, licenças, last_modified e contagens.
+  - [GET /v1/fundos-eu/beneficiarios](https://api.apiaberta.pt/v1/fundos-eu/beneficiarios) — Beneficiários identificados por NIF. Pessoas singulares anonimizadas ficam de fora.
+  - [GET /v1/fundos-eu/beneficiarios/:nif](https://api.apiaberta.pt/v1/fundos-eu/beneficiarios/x) — Todos os fundos europeus de um NIF, por fonte e programa.
+  - [GET /v1/fundos-eu/projetos](https://api.apiaberta.pt/v1/fundos-eu/projetos) — Projectos e operações financiados.
+  - [GET /v1/fundos-eu/projetos/:id](https://api.apiaberta.pt/v1/fundos-eu/projetos/x) — Detalhe de um projecto (id = fonte:codigo_operacao).
+  - [GET /v1/fundos-eu/meta](https://api.apiaberta.pt/v1/fundos-eu/meta) — Metadados, fontes e estatísticas do conector.
 - [Validador de NIF](https://api.apiaberta.pt/v1/nif/meta) — Validação de NIF português e lookup de empresa (VIES). Docs: https://apiaberta.pt/docs/endpoints.md#nif
   - [GET /v1/nif/validate/:nif](https://api.apiaberta.pt/v1/nif/validate/x) — Valida um NIF (algoritmo MOD 11).
   - [GET /v1/nif/:nif](https://api.apiaberta.pt/v1/nif/x) — Nome e morada da empresa (cache 30 dias).
@@ -190,6 +198,7 @@ Cola o conteúdo do botão **Copiar para LLM** (na página HTML) num ficheiro `S
 - [Taxas de Juro](https://apiaberta.pt/dados/taxas-juro.md) — `/v1/bdp` — Taxas BCE, €STR e crédito em Portugal.
 - [Dados Geográficos](https://apiaberta.pt/dados/geo.md) — `/v1/geo` — Distritos, municípios, freguesias e códigos postais.
 - [Farmácias de Serviço](https://apiaberta.pt/dados/farmacias.md) — `/v1/farmacias` — Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal.
+- [Fundos Europeus](https://apiaberta.pt/dados/fundos-eu.md) — `/v1/fundos-eu` — Beneficiários e projectos de fundos europeus em Portugal (PT2020, REACT-EU, MAR 2020, PT2030, PRR).
 - [Validador de NIF](https://apiaberta.pt/docs/endpoints.md#nif) — `/v1/nif` — Validação de NIF português e lookup de empresa (VIES).
 - [PRR / PT2030](https://apiaberta.pt/docs/endpoints.md#prr) — `/v1/prr` — Componentes, investimentos e resumo do PRR. /v1/pt2030 é o mesmo conector.
 - [Legislação (DRE)](https://apiaberta.pt/docs/endpoints.md#dre) — `/v1/dre` — Séries, tipos e pesquisa no Diário da República.
@@ -204,7 +213,7 @@ Cola o conteúdo do botão **Copiar para LLM** (na página HTML) num ficheiro `S
 
 # Endpoints públicos
 
-> 107 endpoints GET em `https://api.apiaberta.pt`, listados a partir de `GET /v1/status` e do código dos conectores.
+> 114 endpoints GET em `https://api.apiaberta.pt`, listados a partir de `GET /v1/status` e do código dos conectores.
 
 Sem autenticação para dados. Alias: `/v1/contracts` → `/v1/base`. `/v1/pt2030` partilha o conector `/v1/prr`.
 
@@ -889,6 +898,101 @@ Metadados, fontes e estatísticas do conector.
 
 ```bash
 curl https://api.apiaberta.pt/v1/farmacias/meta
+```
+
+# Fundos Europeus
+
+> Beneficiários e projectos de fundos europeus em Portugal (PT2020, REACT-EU, MAR 2020, PT2030, PRR).
+
+- Fonte: AD&C / Recuperar Portugal
+- Prefixo: `https://api.apiaberta.pt/v1/fundos-eu`
+- HTML: https://apiaberta.pt/dados/fundos-eu
+- Markdown: https://apiaberta.pt/dados/fundos-eu.md
+
+## Endpoints
+
+### GET `/v1/fundos-eu/stats`
+
+Totais por fonte, NIF distintos, empresas e última actualização.
+
+```bash
+curl https://api.apiaberta.pt/v1/fundos-eu/stats
+```
+
+### GET `/v1/fundos-eu/fontes`
+
+Fontes oficiais, licenças, last_modified e contagens.
+
+```bash
+curl https://api.apiaberta.pt/v1/fundos-eu/fontes
+```
+
+### GET `/v1/fundos-eu/beneficiarios`
+
+Beneficiários identificados por NIF. Pessoas singulares anonimizadas ficam de fora.
+
+| Parâmetro | Onde | Tipo | Descrição |
+|---|---|---|---|
+| `nif` | query | string | NIF com 9 dígitos |
+| `nome` | query | string | Pesquisa no nome |
+| `fonte` | query | string | pt2020, react-eu, mar2020, pt2030 ou prr |
+| `periodo` | query | string | 2014-2020, 2021-2027 ou prr |
+| `tipo` | query | string | empresa, organismo-publico ou outro |
+| `page` | query | integer | Página (default 1) |
+| `limit` | query | integer | 1–100 (default 20) |
+
+```bash
+curl "https://api.apiaberta.pt/v1/fundos-eu/beneficiarios?nif=504972944"
+```
+
+### GET `/v1/fundos-eu/beneficiarios/:nif`
+
+Todos os fundos europeus de um NIF, por fonte e programa.
+
+| Parâmetro | Onde | Tipo | Descrição |
+|---|---|---|---|
+| `nif` | path | string (obrigatório) | NIF com 9 dígitos |
+
+```bash
+curl https://api.apiaberta.pt/v1/fundos-eu/beneficiarios/504972944
+```
+
+### GET `/v1/fundos-eu/projetos`
+
+Projectos e operações financiados.
+
+| Parâmetro | Onde | Tipo | Descrição |
+|---|---|---|---|
+| `nif` | query | string | NIF do beneficiário |
+| `fonte` | query | string | pt2020, react-eu, mar2020, pt2030 ou prr |
+| `programa` | query | string | Pesquisa no nome do programa |
+| `concelho` | query | string | Concelho (só PRR) |
+| `periodo` | query | string | 2014-2020, 2021-2027 ou prr |
+| `page` | query | integer | Página (default 1) |
+| `limit` | query | integer | 1–100 (default 20) |
+
+```bash
+curl "https://api.apiaberta.pt/v1/fundos-eu/projetos?fonte=prr&limit=5"
+```
+
+### GET `/v1/fundos-eu/projetos/:id`
+
+Detalhe de um projecto (id = fonte:codigo_operacao).
+
+| Parâmetro | Onde | Tipo | Descrição |
+|---|---|---|---|
+| `id` | path | string (obrigatório) | fonte:codigo_operacao |
+
+```bash
+curl https://api.apiaberta.pt/v1/fundos-eu/projetos/mar2020:MAR20-01-77P1-FEAMP-000006
+```
+
+### GET `/v1/fundos-eu/meta`
+
+Metadados, fontes e estatísticas do conector.
+
+```bash
+curl https://api.apiaberta.pt/v1/fundos-eu/meta
 ```
 
 # Validador de NIF
@@ -1696,6 +1800,7 @@ Acesso directo a dados públicos portugueses, em JSON e em Markdown.
 - [Taxas de Juro](https://apiaberta.pt/dados/taxas-juro.md) — Taxas BCE, €STR e crédito em Portugal.
 - [Dados Geográficos](https://apiaberta.pt/dados/geo.md) — Distritos, municípios, freguesias e códigos postais.
 - [Farmácias de Serviço](https://apiaberta.pt/dados/farmacias.md) — Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal.
+- [Fundos Europeus](https://apiaberta.pt/dados/fundos-eu.md) — Beneficiários e projectos de fundos europeus em Portugal (PT2020, REACT-EU, MAR 2020, PT2030, PRR).
 
 Catálogo completo: https://apiaberta.pt/docs/endpoints.md
 
@@ -2354,6 +2459,90 @@ Metadados, fontes e estatísticas do conector.
 curl https://api.apiaberta.pt/v1/farmacias/meta
 ```
 
+### Fundos Europeus (`/v1/fundos-eu`)
+
+Beneficiários e projectos de fundos europeus em Portugal (PT2020, REACT-EU, MAR 2020, PT2030, PRR). Fonte: AD&C / Recuperar Portugal.
+
+#### GET /v1/fundos-eu/stats
+
+Totais por fonte, NIF distintos, empresas e última actualização.
+
+```bash
+curl https://api.apiaberta.pt/v1/fundos-eu/stats
+```
+
+#### GET /v1/fundos-eu/fontes
+
+Fontes oficiais, licenças, last_modified e contagens.
+
+```bash
+curl https://api.apiaberta.pt/v1/fundos-eu/fontes
+```
+
+#### GET /v1/fundos-eu/beneficiarios
+
+Beneficiários identificados por NIF. Pessoas singulares anonimizadas ficam de fora.
+
+Parâmetros:
+- `nif` (query, string) — NIF com 9 dígitos
+- `nome` (query, string) — Pesquisa no nome
+- `fonte` (query, string) — pt2020, react-eu, mar2020, pt2030 ou prr
+- `periodo` (query, string) — 2014-2020, 2021-2027 ou prr
+- `tipo` (query, string) — empresa, organismo-publico ou outro
+- `page` (query, integer) — Página (default 1)
+- `limit` (query, integer) — 1–100 (default 20)
+
+```bash
+curl "https://api.apiaberta.pt/v1/fundos-eu/beneficiarios?nif=504972944"
+```
+
+#### GET /v1/fundos-eu/beneficiarios/:nif
+
+Todos os fundos europeus de um NIF, por fonte e programa.
+
+Parâmetros:
+- `nif` (path, string, obrigatório) — NIF com 9 dígitos
+
+```bash
+curl https://api.apiaberta.pt/v1/fundos-eu/beneficiarios/504972944
+```
+
+#### GET /v1/fundos-eu/projetos
+
+Projectos e operações financiados.
+
+Parâmetros:
+- `nif` (query, string) — NIF do beneficiário
+- `fonte` (query, string) — pt2020, react-eu, mar2020, pt2030 ou prr
+- `programa` (query, string) — Pesquisa no nome do programa
+- `concelho` (query, string) — Concelho (só PRR)
+- `periodo` (query, string) — 2014-2020, 2021-2027 ou prr
+- `page` (query, integer) — Página (default 1)
+- `limit` (query, integer) — 1–100 (default 20)
+
+```bash
+curl "https://api.apiaberta.pt/v1/fundos-eu/projetos?fonte=prr&limit=5"
+```
+
+#### GET /v1/fundos-eu/projetos/:id
+
+Detalhe de um projecto (id = fonte:codigo_operacao).
+
+Parâmetros:
+- `id` (path, string, obrigatório) — fonte:codigo_operacao
+
+```bash
+curl https://api.apiaberta.pt/v1/fundos-eu/projetos/mar2020:MAR20-01-77P1-FEAMP-000006
+```
+
+#### GET /v1/fundos-eu/meta
+
+Metadados, fontes e estatísticas do conector.
+
+```bash
+curl https://api.apiaberta.pt/v1/fundos-eu/meta
+```
+
 ### Validador de NIF (`/v1/nif`)
 
 Validação de NIF português e lookup de empresa (VIES). Fonte: MOD 11 / VIES.
@@ -3005,7 +3194,7 @@ curl https://api.apiaberta.pt/v1/sns/meta
 
 ## Notas
 
-- Há 107 endpoints públicos catalogados a partir de `GET /v1/status` e do código dos conectores.
+- Há 114 endpoints públicos catalogados a partir de `GET /v1/status` e do código dos conectores.
 - `/v1/contracts` é um alias de `/v1/base` (os mesmos contratos públicos).
 - `/v1/pt2030` partilha o conector com `/v1/prr`.
 - Preferir JSON. Respostas paginadas usam `page`/`limit` ou `limit`/`offset`.

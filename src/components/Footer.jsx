@@ -16,6 +16,7 @@ export default function Footer() {
     { key: 'rates', path: '/dados/taxas-juro' },
     { key: 'geo', path: '/dados/geo' },
     { key: 'farmacias', path: '/dados/farmacias' },
+    { key: 'fundosEu', path: '/dados/fundos-eu' },
   ]
 
   const docLinks = [

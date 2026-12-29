@@ -11,5 +11,6 @@ Acesso directo a dados públicos portugueses, em JSON e em Markdown.
 - [Taxas de Juro](https://apiaberta.pt/dados/taxas-juro.md) — Taxas BCE, €STR e crédito em Portugal.
 - [Dados Geográficos](https://apiaberta.pt/dados/geo.md) — Distritos, municípios, freguesias e códigos postais.
 - [Farmácias de Serviço](https://apiaberta.pt/dados/farmacias.md) — Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal.
+- [Fundos Europeus](https://apiaberta.pt/dados/fundos-eu.md) — Beneficiários e projectos de fundos europeus em Portugal (PT2020, REACT-EU, MAR 2020, PT2030, PRR).
 
 Catálogo completo: https://apiaberta.pt/docs/endpoints.md
