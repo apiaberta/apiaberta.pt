@@ -3,6 +3,22 @@ import { ArrowLeft, GitCommit, Star, Shield, Zap, Database, ShieldAlert, BarChar
 
 const RELEASES = [
   {
+    date: '2027-01-02',
+    version: 'Códigos postais',
+    tag: 'Alterado',
+    tagColor: '#B45309',
+    tagBg: '#FFFBEB',
+    items: [
+      {
+        icon: MapPin,
+        color: '#B45309',
+        title: 'Pesquisa de códigos postais com dados abertos',
+        desc: 'GET /v1/geo/postal/search pesquisa ruas pelo nome. GET /v1/geo/postal/:code deixa de usar fonte externa e passa a responder só com dados locais OpenStreetMap e, quando disponível, a Base Nacional de Moradas do INE. A cobertura é parcial e não é a lista oficial dos CTT. Com fields=basic a resposta é a lista leve de ruas. Sem dados locais o código devolve 404. Atribuição: © contribuidores OpenStreetMap, ODbL.',
+        endpoints: ['GET /v1/geo/postal/search', 'GET /v1/geo/postal/:code', 'GET /v1/geo/postal/:code?fields=basic']
+      }
+    ]
+  },
+  {
     date: '2026-12-29',
     version: 'Fundos Europeus',
     tag: 'Novo',

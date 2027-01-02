@@ -696,8 +696,8 @@ export const SERVICES = [
         "id": "geo",
         "name": "Dados Geográficos",
         "prefix": "/v1/geo",
-        "source": "DGT — CAOP",
-        "description": "Distritos, municípios, freguesias e códigos postais.",
+        "source": "DGT — CAOP; OpenStreetMap (ODbL); INE (CC BY 4.0)",
+        "description": "Distritos, municípios, freguesias e códigos postais. Os códigos postais vêm de dados abertos (OpenStreetMap e, quando disponível, a Base Nacional de Moradas do INE). A cobertura é parcial e não é a lista oficial dos CTT. Atribuição: © contribuidores OpenStreetMap, ODbL.",
         "docsPath": "/dados/geo",
         "endpoints": [
             {
@@ -806,17 +806,57 @@ export const SERVICES = [
                 "example": "curl \"https://api.apiaberta.pt/v1/geo/parishes?municipality=Lisboa\""
             },
             {
+                "id": "geo_postal_search",
+                "method": "GET",
+                "path": "/v1/geo/postal/search",
+                "description": "Pesquisa códigos postais pelo nome da rua. Cobertura parcial a partir de dados abertos.",
+                "params": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "type": "string",
+                        "required": true,
+                        "description": "Nome da rua, mínimo 3 letras. Insensível a acentos e maiúsculas."
+                    },
+                    {
+                        "name": "municipality",
+                        "in": "query",
+                        "type": "string",
+                        "description": "Filtro por concelho"
+                    },
+                    {
+                        "name": "locality",
+                        "in": "query",
+                        "type": "string",
+                        "description": "Filtro por localidade"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "type": "integer",
+                        "description": "Predefinição 10, máximo 50"
+                    }
+                ],
+                "example": "curl \"https://api.apiaberta.pt/v1/geo/postal/search?q=liberd%20av\""
+            },
+            {
                 "id": "geo_postal",
                 "method": "GET",
                 "path": "/v1/geo/postal/:code",
-                "description": "Lookup de código postal (formato XXXX-XXX).",
+                "description": "Lookup de código postal com dados abertos locais. Aceita XXXX-XXX ou 7 dígitos. Com fields=basic devolve só as ruas. Sem dados locais devolve 404. Cobertura parcial.",
                 "params": [
                     {
                         "name": "code",
                         "in": "path",
                         "type": "string",
                         "required": true,
-                        "description": "XXXX-XXX"
+                        "description": "XXXX-XXX ou 7 dígitos"
+                    },
+                    {
+                        "name": "fields",
+                        "in": "query",
+                        "type": "string",
+                        "description": "basic para a versão leve, sem pontos"
                     }
                 ],
                 "example": "curl https://api.apiaberta.pt/v1/geo/postal/1000-001"
@@ -825,7 +865,7 @@ export const SERVICES = [
                 "id": "geo_meta",
                 "method": "GET",
                 "path": "/v1/geo/meta",
-                "description": "Contagens e last_sync.",
+                "description": "Contagens, fontes, licenças, atribuição e cobertura postal.",
                 "params": [],
                 "example": "curl https://api.apiaberta.pt/v1/geo/meta"
             }
