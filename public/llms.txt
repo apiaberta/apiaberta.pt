@@ -3,7 +3,7 @@
 > API REST unificada para dados públicos portugueses. Gratuita. Endpoints públicos sem autenticação.
 
 Base URL: https://api.apiaberta.pt
-114 endpoints públicos catalogados a partir de GET /v1/status e do código dos conectores.
+115 endpoints públicos catalogados a partir de GET /v1/status e do código dos conectores.
 
 ## Documentação (HTML e Markdown)
 
@@ -67,15 +67,16 @@ Base URL: https://api.apiaberta.pt
   - [GET /v1/bdp/rates](https://api.apiaberta.pt/v1/bdp/rates) — Taxas-chave do BCE e €STR.
   - [GET /v1/bdp/lending-rates](https://api.apiaberta.pt/v1/bdp/lending-rates) — Crédito à habitação, consumo e depósitos a prazo.
   - [GET /v1/bdp/meta](https://api.apiaberta.pt/v1/bdp/meta) — Metadados e catálogo de séries.
-- [Dados Geográficos](https://api.apiaberta.pt/v1/geo/meta) — Distritos, municípios, freguesias e códigos postais. Docs: https://apiaberta.pt/dados/geo.md
+- [Dados Geográficos](https://api.apiaberta.pt/v1/geo/meta) — Distritos, municípios, freguesias e códigos postais. Os códigos postais vêm de dados abertos (OpenStreetMap e, quando disponível, a Base Nacional de Moradas do INE). A cobertura é parcial e não é a lista oficial dos CTT. Atribuição: © contribuidores OpenStreetMap, ODbL. Docs: https://apiaberta.pt/dados/geo.md
   - [GET /v1/geo/districts](https://api.apiaberta.pt/v1/geo/districts) — Lista de distritos.
   - [GET /v1/geo/districts/:id](https://api.apiaberta.pt/v1/geo/districts/x) — Distrito pelo código INE.
   - [GET /v1/geo/municipalities](https://api.apiaberta.pt/v1/geo/municipalities) — Municípios, com filtro por distrito.
   - [GET /v1/geo/municipalities/:slug](https://api.apiaberta.pt/v1/geo/municipalities/x) — Município pelo slug.
   - [GET /v1/geo/municipalities/:slug/parishes](https://api.apiaberta.pt/v1/geo/municipalities/x/parishes) — Freguesias de um município.
   - [GET /v1/geo/parishes](https://api.apiaberta.pt/v1/geo/parishes) — Lista de freguesias.
-  - [GET /v1/geo/postal/:code](https://api.apiaberta.pt/v1/geo/postal/x) — Lookup de código postal (formato XXXX-XXX).
-  - [GET /v1/geo/meta](https://api.apiaberta.pt/v1/geo/meta) — Contagens e last_sync.
+  - [GET /v1/geo/postal/search](https://api.apiaberta.pt/v1/geo/postal/search) — Pesquisa códigos postais pelo nome da rua. Cobertura parcial a partir de dados abertos.
+  - [GET /v1/geo/postal/:code](https://api.apiaberta.pt/v1/geo/postal/x) — Lookup de código postal com dados abertos locais. Aceita XXXX-XXX ou 7 dígitos. Com fields=basic devolve só as ruas. Sem dados locais devolve 404. Cobertura parcial.
+  - [GET /v1/geo/meta](https://api.apiaberta.pt/v1/geo/meta) — Contagens, fontes, licenças, atribuição e cobertura postal.
 - [Farmácias de Serviço](https://api.apiaberta.pt/v1/farmacias/meta) — Catálogo nacional de farmácias e farmácias de serviço do dia em Portugal. Docs: https://apiaberta.pt/dados/farmacias.md
   - [GET /v1/farmacias](https://api.apiaberta.pt/v1/farmacias) — Catálogo de farmácias licenciadas.
   - [GET /v1/farmacias/:id](https://api.apiaberta.pt/v1/farmacias/x) — Detalhe de uma farmácia (alvará Infarmed).

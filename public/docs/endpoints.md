@@ -1,6 +1,6 @@
 # Endpoints públicos
 
-> 114 endpoints GET em `https://api.apiaberta.pt`, listados a partir de `GET /v1/status` e do código dos conectores.
+> 115 endpoints GET em `https://api.apiaberta.pt`, listados a partir de `GET /v1/status` e do código dos conectores.
 
 Sem autenticação para dados. Alias: `/v1/contracts` → `/v1/base`. `/v1/pt2030` partilha o conector `/v1/prr`.
 
@@ -504,9 +504,9 @@ curl https://api.apiaberta.pt/v1/bdp/meta
 
 # Dados Geográficos
 
-> Distritos, municípios, freguesias e códigos postais.
+> Distritos, municípios, freguesias e códigos postais. Os códigos postais vêm de dados abertos (OpenStreetMap e, quando disponível, a Base Nacional de Moradas do INE). A cobertura é parcial e não é a lista oficial dos CTT. Atribuição: © contribuidores OpenStreetMap, ODbL.
 
-- Fonte: DGT — CAOP
+- Fonte: DGT — CAOP; OpenStreetMap (ODbL); INE (CC BY 4.0)
 - Prefixo: `https://api.apiaberta.pt/v1/geo`
 - HTML: https://apiaberta.pt/dados/geo
 - Markdown: https://apiaberta.pt/dados/geo.md
@@ -587,13 +587,29 @@ Lista de freguesias.
 curl "https://api.apiaberta.pt/v1/geo/parishes?municipality=Lisboa"
 ```
 
-### GET `/v1/geo/postal/:code`
+### GET `/v1/geo/postal/search`
 
-Lookup de código postal (formato XXXX-XXX).
+Pesquisa códigos postais pelo nome da rua. Cobertura parcial a partir de dados abertos.
 
 | Parâmetro | Onde | Tipo | Descrição |
 |---|---|---|---|
-| `code` | path | string (obrigatório) | XXXX-XXX |
+| `q` | query | string (obrigatório) | Nome da rua, mínimo 3 letras. Insensível a acentos e maiúsculas. |
+| `municipality` | query | string | Filtro por concelho |
+| `locality` | query | string | Filtro por localidade |
+| `limit` | query | integer | Predefinição 10, máximo 50 |
+
+```bash
+curl "https://api.apiaberta.pt/v1/geo/postal/search?q=liberd%20av"
+```
+
+### GET `/v1/geo/postal/:code`
+
+Lookup de código postal com dados abertos locais. Aceita XXXX-XXX ou 7 dígitos. Com fields=basic devolve só as ruas. Sem dados locais devolve 404. Cobertura parcial.
+
+| Parâmetro | Onde | Tipo | Descrição |
+|---|---|---|---|
+| `code` | path | string (obrigatório) | XXXX-XXX ou 7 dígitos |
+| `fields` | query | string | basic para a versão leve, sem pontos |
 
 ```bash
 curl https://api.apiaberta.pt/v1/geo/postal/1000-001
@@ -601,7 +617,7 @@ curl https://api.apiaberta.pt/v1/geo/postal/1000-001
 
 ### GET `/v1/geo/meta`
 
-Contagens e last_sync.
+Contagens, fontes, licenças, atribuição e cobertura postal.
 
 ```bash
 curl https://api.apiaberta.pt/v1/geo/meta
